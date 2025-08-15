@@ -1,0 +1,474 @@
+<--------- Dimensiones-->
+POST 
+http://localhost:3005/api/dimensiones
+{
+json 
+{
+  "nombre": "Estructura Organizacional",
+  "descripcion": "Se refiere al conocimiento sobre la forma de organización de la empresa, funciones y responsabilidades de las áreas y puestos, así como su interacción.",
+   "tipo": "CLIMA"
+  }
+
+
+respuesta
+{
+  "mensaje": "Dimensión creada",
+  "id": "686eb981ac0720afb9d6ef8d"
+}
+}
+
+Get http://localhost:3005/api/dimensiones
+respuesta
+[
+  {
+    "_id": "686eb981ac0720afb9d6ef8d",
+    "nombre": "Estructura Organizacional",
+    "descripcion": "Se refiere al conocimiento sobre la forma de organización de la empresa, funciones y responsabilidades de las áreas y puestos, así como su interacción.",
+     "tipo": "CLIMA"
+  }
+]
+
+POST http://localhost:3005/api/dimensiones/get
+{
+json
+{
+   "id": "686eb981ac0720afb9d6ef8d"
+}
+respuesta 
+{
+  "_id": "686eb981ac0720afb9d6ef8d",
+  "nombre": "Estructura Organizacional",
+  "descripcion": "Se refiere al conocimiento sobre la forma de organización de la empresa, funciones y responsabilidades de las áreas y puestos, así como su interacción."
+}}
+
+PUT http://localhost:3005/api/dimensiones/update
+{
+    json
+    {
+   "id": "686eb981ac0720afb9d6ef8d",
+   "nombre": "est prg"
+}
+respuesta 
+{
+  "mensaje": "Dimensión actualizada",
+  "data": {
+    "_id": "686eb981ac0720afb9d6ef8d",
+    "nombre": "est prg",
+    "descripcion": "Se refiere al conocimiento sobre la forma de organización de la empresa, funciones y responsabilidades de las áreas y puestos, así como su interacción."
+  }
+}
+}
+
+DELETE http://localhost:3005/api/dimensiones/delete
+{
+    json
+{
+   "id": "686eb981ac0720afb9d6ef8d"
+}
+respuesta 
+{
+  "mensaje": "Dimensión eliminada"
+}
+}
+
+<---------Escala---------->
+post http://localhost:3005/api/escalas
+{
+{
+  "nombre": "Escala de Acuerdo",
+  "valores": [
+    "Totalmente en desacuerdo",
+    "En desacuerdo",
+    "De acuerdo",
+    "Totalmente de acuerdo"
+  ],
+  "puntos": [1, 2, 3, 4]
+}
+Respuesta 
+{
+  "mensaje": "Escala creada",
+  "id": "686ed1bbb34b4d64262ddc65"
+}
+}
+{
+  "nombre": "Sí o No",
+  "valores": ["Sí", "No"],
+  "puntos": [1, 0]
+}
+GET http://localhost:3005/api/escalas
+[
+  {
+    "_id": "686ed1bbb34b4d64262ddc65",
+    "nombre": "Escala de Acuerdo",
+    "valores": [
+      "Totalmente en desacuerdo",
+      "En desacuerdo",
+      "De acuerdo",
+      "Totalmente de acuerdo"
+    ],
+    "puntos": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "_id": "686ed220b34b4d64262ddc66",
+    "nombre": "Frecuencia NOM035",
+    "valores": [
+      "Nunca",
+      "Algunas veces",
+      "Frecuentemente",
+      "Siempre"
+    ],
+    "puntos": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  {
+    "_id": "686ed226b34b4d64262ddc67",
+    "nombre": "Sí o No",
+    "valores": [
+      "Sí",
+      "No"
+    ],
+    "puntos": [
+      1,
+      0
+    ]
+  }
+]
+POST http://localhost:3005/api/escalas/get
+{
+{
+    "id": "686ed1bbb34b4d64262ddc65"
+}
+Respuesta 
+{
+  "_id": "686ed1bbb34b4d64262ddc65",
+  "nombre": "Escala de Acuerdo",
+  "valores": [
+    "Totalmente en desacuerdo",
+    "En desacuerdo",
+    "De acuerdo",
+    "Totalmente de acuerdo"
+  ],
+  "puntos": [
+    1,
+    2,
+    3,
+    4
+  ]
+}
+}
+PUT http://localhost:3005/api/escalas/update
+{
+{
+    "id": "686ed1bbb34b4d64262ddc65",
+      "nombre": "Escala de Acuerdos"
+}
+respuesta 
+{
+  "mensaje": "Escala actualizada",
+  "data": {
+    "_id": "686ed1bbb34b4d64262ddc65",
+    "nombre": "Escala de Acuerdos",
+    "valores": [
+      "Totalmente en desacuerdo",
+      "En desacuerdo",
+      "De acuerdo",
+      "Totalmente de acuerdo"
+    ],
+    "puntos": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
+}
+DELETE http://localhost:3005/api/escalas/delete
+{
+{
+    "id": "686ed226b34b4d64262ddc67"
+}
+{
+  "mensaje": "Escala eliminada"
+}
+}
+
+<-------Reactivos --------->
+post http://localhost:3005/api/reactivos
+{
+{
+  "texto": "Existe claridad de funciones y responsabilidades de cada puesto.",
+  "dimensionId": "686ed02311f5b8a7e9e41596",
+  "escalaId": "686ed1bbb34b4d64262ddc65"
+}
+respuesta 
+{
+  "mensaje": "Reactivo creado",
+  "id": "686ed41cb34b4d64262ddc68"
+}
+}
+get http://localhost:3005/api/reactivos
+{
+{
+  "texto": "Existe claridad de funciones y responsabilidades de cada puesto.",
+  "dimensionId": "686ed02311f5b8a7e9e41596",
+  "escalaId": "686ed1bbb34b4d64262ddc65"
+}
+
+REsspuesta 
+[
+  {
+    "_id": "686ed41cb34b4d64262ddc68",
+    "texto": "Existe claridad de funciones y responsabilidades de cada puesto.",
+    "dimensionId": "686ed02311f5b8a7e9e41596",
+    "escalaId": "686ed1bbb34b4d64262ddc65",
+    "activo": true,
+    "dimension": {
+      "_id": "686ed02311f5b8a7e9e41596",
+      "nombre": "Estructura Organizacional",
+      "descripcion": "Se refiere al conocimiento sobre la forma de organización de la empresa, funciones y responsabilidades de las áreas y puestos, así como su interacción.",
+      "tipo": "CLIMA"
+    },
+    "escala": {
+      "_id": "686ed1bbb34b4d64262ddc65",
+      "nombre": "Escala de Acuerdos",
+      "valores": [
+        "Totalmente en desacuerdo",
+        "En desacuerdo",
+        "De acuerdo",
+        "Totalmente de acuerdo"
+      ],
+      "puntos": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  }
+]
+}
+
+post http://localhost:3005/api/reactivos/get
+{
+{
+    "id": "686ed41cb34b4d64262ddx68"
+}
+respuesta
+{
+  "_id": "686ed41cb34b4d64262ddc68",
+  "texto": "Existe claridad de funciones y responsabilidades de cada puesto.",
+  "dimensionId": "686ed02311f5b8a7e9e41596",
+  "escalaId": "686ed1bbb34b4d64262ddc65",
+  "activo": true,
+  "dimension": {
+    "_id": "686ed02311f5b8a7e9e41596",
+    "nombre": "Estructura Organizacional",
+    "descripcion": "Se refiere al conocimiento sobre la forma de organización de la empresa, funciones y responsabilidades de las áreas y puestos, así como su interacción.",
+    "tipo": "CLIMA"
+  },
+  "escala": {
+    "_id": "686ed1bbb34b4d64262ddc65",
+    "nombre": "Escala de Acuerdos",
+    "valores": [
+      "Totalmente en desacuerdo",
+      "En desacuerdo",
+      "De acuerdo",
+      "Totalmente de acuerdo"
+    ],
+    "puntos": [
+      1,
+      2,
+      3,
+      4
+    ]
+  }
+}
+}
+put  http://localhost:3005/api/reactivos/update
+{
+{
+    "id": "686ed41cb34b4d64262ddc68",
+    "texto": "Existe claridad de funciones y responsabilidades de cada puesto"
+}
+respuesta 
+{
+  "mensaje": "Reactivo actualizado",
+  "data": {
+    "_id": "686ed41cb34b4d64262ddc68",
+    "texto": "Existe claridad de funciones y responsabilidades de cada puesto",
+    "dimensionId": "686ed02311f5b8a7e9e41596",
+    "escalaId": "686ed1bbb34b4d64262ddc65",
+    "activo": true
+  }
+}
+}
+
+delete http://localhost:3005/api/reactivos/delete
+{
+{
+    "id": "686ed41cb34b4d64262ddc68"
+}
+respeusta 
+{
+  "mensaje": "Reactivo eliminado"
+}
+
+}
+
+<--- Cuestionarios--->
+POst http://localhost:3005/api/cuestionarios
+{
+  {
+  "clienteId": "6862c1a4f245b6389e2ba184", 
+  "tipo": "CLIMA",
+  "nombre": "Cuestionario Clima Julio 2025"
+}
+
+respuesta {
+  "mensaje": "Cuestionario creado",
+  "id": "686ef92dc6cb0935dc66d79a"
+}
+}
+
+get http://localhost:3005/api/cuestionarios
+respuesta
+[
+  {
+    "_id": "686ef8efc6cb0935dc66d799",
+    "clienteId": "6862c1a4f245b6389e2ba184",
+    "tipo": "CLIMA",
+    "nombre": "Cuestionario Clima Julio 2025",
+    "fechaCreacion": "2025-07-09T23:19:11.280Z"
+  },
+  {
+    "_id": "686ef92dc6cb0935dc66d79a",
+    "clienteId": "6862c1a4f245b6389e2ba184",
+    "tipo": "CLIMA",
+    "nombre": "Cuestionario Clima Julio 2025",
+    "fechaCreacion": "2025-07-09T23:20:13.530Z"
+  }
+]
+
+POSt http://localhost:3005/api/cuestionarios/get
+{
+  {
+  "id": "686ef8efc6cb0935dc66d799"
+}
+
+respuesta 
+{
+  "_id": "686ef8efc6cb0935dc66d799",
+  "clienteId": "6862c1a4f245b6389e2ba184",
+  "tipo": "CLIMA",
+  "nombre": "Cuestionario Clima Julio 2025",
+  "fechaCreacion": "2025-07-09T23:19:11.280Z"
+}
+}
+
+PUT http://localhost:3005/api/cuestionarios/update
+{
+{
+  "id": "686ef8efc6cb0935dc66d799",
+    "nombre": "Cuestionario Clima  2025"
+}
+
+respuesta
+{
+  "mensaje": "Cuestionario actualizado",
+  "data": {
+    "_id": "686ef8efc6cb0935dc66d799",
+    "clienteId": "6862c1a4f245b6389e2ba184",
+    "tipo": "CLIMA",
+    "nombre": "Cuestionario Clima  2025",
+    "fechaCreacion": "2025-07-09T23:19:11.280Z"
+  }
+}
+}
+
+DELETE http://localhost:3005/api/cuestionarios/delete
+{
+  {
+  "id": "686ef8efc6cb0935dc66d799"
+}
+respuesta 
+{
+  "mensaje": "Cuestionario y secciones eliminadas"
+}
+}
+
+<-------- Secciones --->
+POST http://localhost:3005/api/secciones
+{
+
+{
+  "cuestionarioId": "686ef92dc6cb0935dc66d79a",
+  "numero": "I",
+  "titulo": "Secciones 1 ",
+  "reactivos": ["686efb49557415418c05e8d4", "686efb94557415418c05e8d5"] 
+}
+respuesta 
+{
+  "mensaje": "Sección registrada",
+  "id": "686efbad557415418c05e8d6"
+}
+}
+POST se busca por id cuestionario 
+http://localhost:3005/api/secciones/por-cuestionario
+{
+{
+  "cuestionarioId": "686ef92dc6cb0935dc66d79a"
+}
+repsuesta 
+[
+  {
+    "_id": "686efbad557415418c05e8d6",
+    "cuestionarioId": "686ef92dc6cb0935dc66d79a",
+    "numero": "I",
+    "titulo": "Secciones 1 ",
+    "reactivos": [
+      "686efb49557415418c05e8d4",
+      "686efb94557415418c05e8d5"
+    ]
+  },
+  {
+    "_id": "686efbf1557415418c05e8d7",
+    "cuestionarioId": "686ef92dc6cb0935dc66d79a",
+    "numero": "I",
+    "titulo": "Secciones 1 ",
+    "reactivos": [
+      "686efb49557415418c05e8d4",
+      "686efb94557415418c05e8d5"
+    ]
+  }
+]
+}
+POST se busca por id seccion
+POST http://localhost:3005/api/secciones/get
+{
+  
+{
+  "id": "686efbad557415418c05e8d6"
+}
+{
+  "_id": "686efbad557415418c05e8d6",
+  "cuestionarioId": "686ef92dc6cb0935dc66d79a",
+  "numero": "I",
+  "titulo": "Secciones 1 ",
+  "reactivos": [
+    "686efb49557415418c05e8d4",
+    "686efb94557415418c05e8d5"
+  ]
+}
+}
+
+PUT 
